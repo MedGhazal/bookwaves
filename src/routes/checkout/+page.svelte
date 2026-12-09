@@ -4,6 +4,20 @@
 	import { BookDown, BookUp, User, BookSearch } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
+	import type { LayoutProps } from './$types';
+
+	let { children, data }: LayoutProps = $props();
+    let showAccountInfo = $derived(data.checkoutConfig?.showAccountInfo);
+    let showBookInfo = $derived(data.checkoutConfig?.showBookInfo);
+    let numCards = $state(4);
+    if (!showBookInfo) numCards -= 1;
+    if (!showAccountInfo) numCards -= 1;
+    const gridCols = {
+        1: 'lg:grid-cols-1',
+        2: 'lg:grid-cols-2',
+        3: 'lg:grid-cols-3',
+        4: 'lg:grid-cols-4',
+    };
 
 	// Get current query string to preserve reader config
 	let queryString = $derived(page.url.search);
@@ -21,7 +35,7 @@
 	<PageHeader title={m.checkout_label()} showLogo />
 
 	<nav
-		class="grid w-full max-w-6xl grid-cols-1 gap-8 lg:grid-cols-4"
+		class="grid w-full max-w-6xl grid-cols-1 gap-8 lg:grid-cols-{numCards}"
 		style={checkoutIconThemeStyle}
 	>
 		<NavigationCard
@@ -40,6 +54,7 @@
 			size="large"
 		/>
 
+        {#if showAccountInfo}
 		<NavigationCard
 			href="/checkout/account{queryString}"
 			title={m.account_label()}
@@ -47,7 +62,9 @@
 			iconColorValue="var(--bw-checkout-icon-account)"
 			size="large"
 		/>
+        {/if}
 
+        {#if showBookInfo}
 		<NavigationCard
 			href="/checkout/list{queryString}"
 			title={m.list_label()}
@@ -55,5 +72,6 @@
 			iconColorValue="var(--bw-checkout-icon-list)"
 			size="large"
 		/>
+        {/if}
 	</nav>
 </div>

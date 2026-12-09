@@ -19,11 +19,15 @@ export const load: LayoutServerLoad = async ({ url }) => {
 	} | null = null;
 	let lmsType: string | undefined;
 	let noMediaFoundImageUrl: string | null = null;
+    let showBookInfo: boolean = true;
+    let showAccountInfo: boolean = true;
 
 	try {
 		const config = getConfig();
 		lmsType = config.lms.type;
 		noMediaFoundImageUrl = config.checkout?.no_media_found_image ?? null;
+        showBookInfo = config.checkout?.show_book_info ?? true;
+        showAccountInfo = config.checkout?.show_account_info ?? true;
 
 		if (middlewareId) {
 			const middleware = config.middleware_instances.find((m) => m.id === middlewareId);
@@ -58,7 +62,9 @@ export const load: LayoutServerLoad = async ({ url }) => {
 			middlewareType
 		},
 		checkoutConfig: {
-			noMediaFoundImageUrl
+			noMediaFoundImageUrl,
+            showBookInfo,
+            showAccountInfo
 		},
 		checkoutProfileId: checkoutProfileId || null,
 		checkoutProfile,

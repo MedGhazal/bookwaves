@@ -179,6 +179,8 @@ checkout:
   auto_borrow: true # Defaults to true. If true, the step pending in borrow is skipped and all the detected items will be borrowed
   auto_return: true # Defaults to true. If true, the same as in auto_borrow but for the return workflow
   security_syncing_enabled: false # Defauts to false. If true, in book list a syncing of the security with the alma state (borrowed/in place) is attempted
+  show_book_info: true # Defaults to true. If true the book info route in checkout is disabled
+  show_account_info: true # Defaults to true. If true the account route in checkout is disabled
   profiles:
     # The profile id is used via the checkout_profile_id URL param on checkout pages.
     #
