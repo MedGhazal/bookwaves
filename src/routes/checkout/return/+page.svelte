@@ -432,6 +432,16 @@
 				clientLogger.info('Return became stable:', event.item.id);
 				processItem(event.item, true);
 			}
+
+			if (event.type === 'removed') {
+				clientLogger.info('Item removed from the detection area', event.item.id);
+				const identity = getItemIdentity(event.item);
+                const beforeCount = processedItems.length;
+                processedItems = processedItems.filter((i) => getItemIdentity(i.rfidData) !== identity);
+                const afterCount = processedItems.length;
+                clientLogger.debug('Removed items. Before:', beforeCount, 'After:' , afterCount);
+                processedItems = [...processedItems];
+			}
 		});
 
 		// Store the unsubscribe function
