@@ -158,6 +158,7 @@ export interface CheckoutConfig {
     auto_return?: boolean;
     security_syncing_enabled?: boolean;
 	no_media_found_image?: string;
+    block_blocked_users?: boolean;
 }
 
 export interface ThemeGradientConfig {
@@ -229,6 +230,7 @@ const DEFAULT_CHECKOUT_CONFIG: CheckoutConfig = {
     auto_borrow: true,
     auto_return: true,
     security_syncing_enabled: false,
+    block_blocked_users: false,
 	no_media_found_image: undefined
 };
 const DEFAULT_THEME_CONFIG: ThemeConfig = {
@@ -723,6 +725,7 @@ function parseCheckoutConfig(data: LMSConfig): CheckoutConfig {
         auto_borrow: data.checkout?.auto_borrow,
         auto_return: data.checkout?.auto_return,
         security_syncing_enabled: data.checkout?.security_syncing_enabled,
+        block_blocked_users: data.checkout?.block_blocked_users,
 		no_media_found_image:
 			validateSource(data.checkout?.no_media_found_image) ??
 			DEFAULT_CHECKOUT_CONFIG.no_media_found_image

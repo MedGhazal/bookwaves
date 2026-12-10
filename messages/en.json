@@ -257,5 +257,6 @@
     "syncing_security": "Syncing Security...",
 	"na": "N/A",
     "item_security_out_of_sync": "Out of sync",
-    "item_security_synced": "In Sync"
+    "item_security_synced": "In Sync",
+    "user_blocked": "Account locked"
 }

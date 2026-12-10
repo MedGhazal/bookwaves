@@ -14,6 +14,7 @@ export const load = (async ({ cookies }) => {
 	let topAlignedModal = false;
     let autoBorrowActive = true;
     let hideLocation = false;
+    let blockBlockedUsers: boolean = false;
 
 	try {
 		const config = getConfig();
@@ -23,6 +24,7 @@ export const load = (async ({ cookies }) => {
 		topAlignedModal = config.login?.top_aligned_modal ?? false;
         autoBorrowActive = config.checkout?.auto_borrow ?? true;
         hideLocation = config.hide_location ?? false;
+        blockBlockedUsers = config.checkout?.block_blocked_users ?? false;
 	} catch (error) {
 		logger.error({ err: error }, 'Failed to load login config; defaulting to username/password');
 	}
@@ -39,7 +41,8 @@ export const load = (async ({ cookies }) => {
 			scannerFocusAssist,
             autoBorrowActive,
 			topAlignedModal,
-            hideLocation
+            hideLocation,
+            blockBlockedUsers
 		};
 	}
 
@@ -58,7 +61,8 @@ export const load = (async ({ cookies }) => {
 			scannerFocusAssist,
             autoBorrowActive,
 			topAlignedModal,
-            hideLocation
+            hideLocation,
+            blockBlockedUsers
 		};
 	}
 
@@ -74,7 +78,8 @@ export const load = (async ({ cookies }) => {
 			scannerFocusAssist,
             autoBorrowActive,
 			topAlignedModal,
-            hideLocation
+            hideLocation,
+            blockBlockedUsers
 		};
 	} catch (error) {
 		logger.error({ err: error }, 'Failed to load account data');
@@ -89,7 +94,8 @@ export const load = (async ({ cookies }) => {
 			scannerFocusAssist,
             autoBorrowActive,
 			topAlignedModal,
-            hideLocation
+            hideLocation,
+            blockBlockedUsers
 		};
 	}
 }) satisfies PageServerLoad;
