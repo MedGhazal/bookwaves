@@ -160,6 +160,7 @@ export interface CheckoutConfig {
     show_book_info?: boolean;
     security_syncing_enabled?: boolean;
 	no_media_found_image?: string;
+    block_blocked_users?: boolean;
 }
 
 export interface ThemeGradientConfig {
@@ -233,6 +234,7 @@ const DEFAULT_CHECKOUT_CONFIG: CheckoutConfig = {
     security_syncing_enabled: false,
     show_account_info: false,
     show_book_info: false,
+    block_blocked_users: false,
 	no_media_found_image: undefined
 };
 const DEFAULT_THEME_CONFIG: ThemeConfig = {
@@ -729,6 +731,7 @@ function parseCheckoutConfig(data: LMSConfig): CheckoutConfig {
         security_syncing_enabled: data.checkout?.security_syncing_enabled,
         show_account_info: data.checkout?.show_account_info,
         show_book_info: data.checkout?.show_book_info,
+        block_blocked_users: data.checkout?.block_blocked_users,
 		no_media_found_image:
 			validateSource(data.checkout?.no_media_found_image) ??
 			DEFAULT_CHECKOUT_CONFIG.no_media_found_image

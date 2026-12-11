@@ -181,6 +181,7 @@ checkout:
   security_syncing_enabled: false # Defauts to false. If true, in book list a syncing of the security with the alma state (borrowed/in place) is attempted
   show_book_info: true # Defaults to true. If true the book info route in checkout is disabled
   show_account_info: true # Defaults to true. If true the account route in checkout is disabled
+  block_blocked_users: false # Defaults to false. If true, authentification of the users with user_blocks fails with the message "User is blocked"
   profiles:
     # The profile id is used via the checkout_profile_id URL param on checkout pages.
     #

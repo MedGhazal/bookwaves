@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount, tick } from 'svelte';
 	import { AlertTriangle } from '@lucide/svelte';
-	import { loginUser } from '#lib/lms/lms.remote.js';
+	import { loginUser, checkUserBlocks } from '#lib/lms/lms.remote.js';
 	import { validateLoginScanRemote } from '#lib/auth/validate.remote.js';
 	import { setAuthUser } from '#lib/stores/auth.js';
 	import { CircleX } from '@lucide/svelte';
@@ -26,6 +26,7 @@
 		scannerFocusAssist?: boolean;
 		topAlignedModal?: boolean;
         idleTimeoutSeconds?: number;
+        blockBlockedUsers?: boolean;
 	}
 
 	let {
@@ -35,7 +36,8 @@
 		loginHelpImage,
 		scannerFocusAssist = false,
 		topAlignedModal = false,
-        idleTimeoutSeconds = 60
+        idleTimeoutSeconds = 60,
+        blockBlockedUsers = false
 	}: Props = $props();
 
     const IDLE_WARNING_THRESHOLD_SEC = 20;
@@ -314,19 +316,30 @@
 			const payload = requiresLoginSecret
 				? { user: normalizedUsername, loginSecret }
 				: { user: normalizedUsername };
-			const success = await loginUser(payload);
-
-			if (success) {
-				setAuthUser(normalizedUsername);
-				onSuccess();
-			} else {
-				errorMessage = m.login_failed_please_try_again();
-				lastScannedCode = normalizedUsername;
-				lastScannedAt = Date.now();
-				if (shouldAutoRestartScanner) {
-					void startScanner();
-				}
-			}
+            const success = await loginUser(payload);
+            if (success) {
+                if (blockBlockedUsers) {
+                    const userBlockCheck = await checkUserBlocks({ user: normalizedUsername });
+                    if (userBlockCheck) {
+                        clientLogger.debug({user: normalizedUsername}, 'User blocked');
+                        errorMessage = m.user_blocked();
+                        if (shouldAutoRestartScanner) {
+                            void startScanner();
+                        }
+                        isLoading = false;
+                        return;
+                    }
+                }
+                setAuthUser(normalizedUsername);
+                onSuccess();
+            } else {
+                errorMessage = m.login_failed_please_try_again();
+                lastScannedCode = normalizedUsername;
+                lastScannedAt = Date.now();
+                if (shouldAutoRestartScanner) {
+                    void startScanner();
+                }
+            }
 		} catch (error) {
 			errorMessage = m.an_error_occurred_please_try_again();
 			clientLogger.error('Login error:', error);

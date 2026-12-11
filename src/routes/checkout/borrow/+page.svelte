@@ -37,6 +37,7 @@
 
 	const needsLogin = $derived(data.requiresAuth || !data.account);
 	const loginMode = $derived(data.loginMode ?? 'username_password');
+    const blockBlockedUsers = $derived(data.blockBlockedUsers ?? false);
 	let showLoginModal = $derived(needsLogin);
 	let showSummaryModal = $state(false);
 	let countdownSeconds = $state(IDLE_TIMEOUT_SECONDS);
@@ -638,6 +639,7 @@
 		loginHelpImage={data.loginHelpImage}
 		scannerFocusAssist={data.scannerFocusAssist}
 		topAlignedModal={data.topAlignedModal}
+        blockBlockedUsers={blockBlockedUsers}
 	/>
 {:else}
 	<div class="app-page-bg-checkout min-h-screen p-8">
