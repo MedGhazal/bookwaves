@@ -11,7 +11,8 @@ function cookieOptions(url?: URL) {
 		httpOnly: true,
 		sameSite: 'lax' as const,
 		secure,
-		maxAge: AUTH_COOKIE_MAX_AGE
+		maxAge: AUTH_COOKIE_MAX_AGE,
+        credentials: 'include'
 	};
 }
 

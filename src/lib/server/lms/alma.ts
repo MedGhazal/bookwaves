@@ -1032,17 +1032,6 @@ export class AlmaLMS implements LibraryManagementSystem {
 			if (!parsedUserData.success) {
 				throw new Error('Invalid user data format');
 			}
-            
-            let accountStatus = parsedUserData.output.status.value ? parsedUserData.output.status : "UNDEFINED";
-            let blocked: boolean = true;
-
-            if (accountStatus === "ACTIVE") {
-                blocked = false;
-            } else if (accountStatus === "INACTIVE") {
-                blocked = true;
-            } else {
-                throw new Error("Account status can't be loaded");
-            }
 
 			return {
 				name: parsedUserData.output.full_name,
