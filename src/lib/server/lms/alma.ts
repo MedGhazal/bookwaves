@@ -979,9 +979,11 @@ export class AlmaLMS implements LibraryManagementSystem {
 				])
 		);
 
+		const locale = getLocale();
+
 		this.params = new URLSearchParams({
 			apikey: this.apiKey,
-			lang: 'de',
+			lang: locale === "de" ? "ger" : "eng",
 			format: 'json'
 		});
 
