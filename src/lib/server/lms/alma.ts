@@ -1270,6 +1270,34 @@ export class AlmaLMS implements LibraryManagementSystem {
 		return true;
 	}
 
+    async checkUserFees(user: string): Promise<boolean> {
+        let response;
+		const trimmedUser = user?.trim();
+        const expandedParams = new URLSearchParams(this.params.toString());
+        expandedParams.append('expand', 'fees');
+        try {
+            response = await fetch(
+                `${this.apiUrl}users/${encodeURIComponent(this.currentUserId)}?${expandedParams.toString()}`
+            );
+        } catch {
+            throw new Error('Network error while fetching user fees');
+        }
+
+        if (!response.ok) {
+            throw new Error('Error fetching user fees: ' + response.statusText);
+        }
+
+        const userData = await response.json();
+        const parsedUserData = v.safeParse(UserSchema, userData);
+
+        if (!parsedUserData.success) {
+            throw new Error('Invalid user data format');
+        }
+
+        const fees = parsedUserData.output.fees;
+        return fees !== undefined && fees.value > 0;
+    }
+
 	async loginUser(user: string, loginSecret?: string): Promise<boolean> {
 		const trimmedUser = user?.trim();
 		const trimmedLoginSecret = loginSecret?.trim();

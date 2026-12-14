@@ -2,7 +2,7 @@
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
 	import IdleCountdownWarning from './IdleCountdownWarning.svelte';
 	import { createLoginInactivity } from '#lib/client/login-inactivity.js';
-	import { loginUser } from '#lib/lms/lms.remote.js';
+	import { loginUser, checkUserFees } from '#lib/lms/lms.remote.js';
 	import { validateLoginScanRemote } from '#lib/auth/validate.remote.js';
 	import { setAuthUser } from '#lib/stores/auth.js';
 	import { CircleX } from '@lucide/svelte';
@@ -327,6 +327,10 @@
 				if (closed) return;
 
 				if (success) {
+                    const userHasFees = await checkUserFees({ user: normalizedUsername });
+                    if (userHasFees) {
+                        clientLogger.debug("User has fees");
+                    }
 					closeLogin();
 					setAuthUser(normalizedUsername);
 					onSuccess();
