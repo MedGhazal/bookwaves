@@ -219,8 +219,12 @@ checkout:
   # show_account_info: true
   # Optional image for the checkout list empty state; supports /absolute/path or https:// URL
   #no_media_found_image: '/branding/place_book.png'
+  # Refuse new Checkout sessions for inactive patrons (default: false).
+  # block_inactive_users: true
   # Refuse new Checkout sessions for patrons with an active Alma user block (default: false).
   # block_blocked_users: true
+  # Refuse new checkout session for patrons with total sum of fees exceeding the set amount, setting it to zero deactivated the check (default: false)
+  # fee_block_threshold: 0 
   profiles:
     # The profile id is used via the checkout_profile_id URL param on checkout pages.
     #
